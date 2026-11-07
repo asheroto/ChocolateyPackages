@@ -1,9 +1,9 @@
 $ErrorActionPreference = 'Stop'
 $packageName = 'httptoolkit'
 $softwareName = 'httptoolkit'
-$version = "1.27.3"
+$version = "1.27.4"
 $url = "https://github.com/httptoolkit/httptoolkit-desktop/releases/download/v${VERSION}/HttpToolkit-${VERSION}.exe"
-$checksum = '96E3648BDABDC3F39E2993B63B7ACE5DC9AA7BCF89980430499761C974F67656'
+$checksum = '52B6E853216781C3B85C8B0E97A2F56762E0F862D2F43EB57B30C8E2E250C0F6'
 $silentArgs = '/S'
 $validExitCodes = @(0)
 

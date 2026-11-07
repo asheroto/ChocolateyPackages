@@ -17,6 +17,7 @@ Set-Location $scriptPath
 ./laravel-herd/update.ps1
 ./herd/update.ps1
 ./logitech-options-plus/update.ps1
+./logitech-setpoint/update.ps1
 ./MessagesForWeb/update.ps1
 ./metadataplusplus/update.ps1
 ./miro/update.ps1

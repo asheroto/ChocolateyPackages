@@ -2,9 +2,9 @@ $ErrorActionPreference	= "Stop";
 
 # Release URL: https://github.com/ventoy/PXE/releases
 $packageName = "iventoy"
-$version = "1.0.48" # Chocolatey package version may differ from the filename version
+$version = "1.0.49" # Chocolatey package version may differ from the filename version
 $url = "https://github.com/ventoy/PXE/releases/download/v${version}/iventoy-${version}-win64-free.zip"
-$checksum = "7A1D097822E9E1A4FBBED6D94C5E0FA8A16F99A1EDEB7F2D765A949593148C1A"
+$checksum = "E25F01D7948E345B6B1A82F2D1C4E8EB6CA17CC4C3D3EFB010256967D04885CF"
 
 # Set new install location to ChocolateyInstall\lib\iventoy - implemented April 2024
 $unzipLocation = [System.IO.Path]::Combine($env:ChocolateyInstall, "lib", $packageName)
