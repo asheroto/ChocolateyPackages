@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+    <metadata>
+        <id>revo-uninstaller</id>
+        <version>2.7.2</version>
+        <title>Revo Uninstaller Free (Install)</title>
+        <authors>VS Revo Group Ltd.</authors>
+        <owners>asheroto</owners>
+        <licenseUrl>https://www.revouninstaller.com/revo_uninstaller_free_download.html</licenseUrl>
+        <projectUrl>https://www.revouninstaller.com/</projectUrl>
+        <iconUrl>https://cdn.statically.io/gh/asheroto/ChocolateyPackages/master/revo-uninstaller/icon.png</iconUrl>
+        <requireLicenseAcceptance>false</requireLicenseAcceptance>
+        <description>
+---
+
+### [choco://revo-uninstaller](choco://revo-uninstaller)
+To use choco:// protocol URLs, install [(unofficial) choco:// Protocol support ](https://chocolatey.org/packages/choco-protocol-support)
+
+---
+![Screenshot of Revo Uninstaller](https://www.revouninstaller.com/images/screens/All_Programs_Icons.jpg)
+
+## Uninstaller
+Revo Uninstaller runs a program's built-in uninstaller, then scans for leftover files, folders, and registry entries and lets you remove them. Use it when a program will not uninstall normally or when you suspect an uninstall left data behind.
+
+## Hunter Mode
+Drag the Hunter Mode target over a program's window, system tray icon, or desktop icon to uninstall it, stop it from starting with Windows, or open its folder. This helps with programs you can see running but cannot find in the program list.
+
+## Revo Uninstaller Pro
+- [Download free trial](https://www.revouninstaller.com/download-professional-version.php)
+- [Purchase Revo Uninstaller Pro](https://www.revouninstaller.com/revo_uninstaller_buy_purchase_order_main.html)
+        </description>
+        <summary>Revo Uninstaller removes programs along with the leftover files, folders, and registry entries their uninstallers leave behind.</summary>
+        <copyright>VS Revo Group Ltd.</copyright>
+        <tags>revo uninstall uninstaller cleanup leftovers registry freeware</tags>
+        <packageSourceUrl>https://github.com/asheroto/ChocolateyPackages/tree/master/revo-uninstaller</packageSourceUrl>
+        <docsUrl>https://www.revouninstaller.com/revo_uninstaller_how_to.html</docsUrl>
+    </metadata>
+    <files>
+        <file src="tools\**" target="tools" />
+    </files>
+</package>

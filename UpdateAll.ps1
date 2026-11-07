@@ -27,6 +27,7 @@ Set-Location $scriptPath
 # ./pdq-inventory/update.ps1
 ./proxyman/update.ps1
 ./recuva/update.ps1
+./revo-uninstaller/update.ps1
 ./qflipper/update.ps1
 #./Simplifi/update.ps1                  # Author pushes updates to Chocolatey
 #./SFTPGo/update.ps1                    # Author pushes updates to Chocolatey
