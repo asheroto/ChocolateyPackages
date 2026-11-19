@@ -1,8 +1,8 @@
 $ErrorActionPreference = 'Stop'
 
-$version = "26.2.0"
+$version = "26.3.0"
 $url = "https://github.com/ProxymanApp/proxyman-windows-linux/releases/download/${version}/Proxyman.Setup.${version}.exe"
-$checksum = "62FCF29DDE7E0CCDD77BBE7468CA8056411E0306C235F30DA061E53FED0F89C2"
+$checksum = "0ABD723235FA3F33EC243F1D23E098F4C26B22101C03CB74E6B8E7F8748FBFDA"
 
 # Package args
 $packageArgs = @{

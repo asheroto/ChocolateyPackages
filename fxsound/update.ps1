@@ -11,7 +11,7 @@ $ParentPath = Split-Path -Parent $ScriptPath
 # Create a hash table to store package information
 $packageInfo = @{
     PackageName         = "fxsound"
-    FileUrl             = 'https://download.fxsound.com/fxsoundlatest'   # URL to download the file from
+    FileUrl             = 'https://github.com/fxsound2/fxsound-app/releases/download/latest/fxsound_setup.exe'# URL to download the file from
     FileDestinationPath = '.\tools\fxsound_setup.exe'                    # Path to move/rename the temporary file to (if EXE is distributed in package)
     AutoPush            = $true
     EnvFilePath         = "..\.env"
