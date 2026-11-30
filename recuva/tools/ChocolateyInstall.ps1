@@ -15,9 +15,9 @@ if ($Env:ChocolateyPackageParameters -match '/UseSystemLocale') {
 $packageArgs = @{
     PackageName    = "recuva"
     SoftwareName   = "Recuva"
-    Version        = '1.54.120'
-    Url            = 'https://download.ccleaner.com/rcsetup154.exe'
-    Checksum       = 'dbf0895d886b428c8465ee57aea56a7e7b6e4c003efd04ca00d216a2d821eac9'
+    Version        = '1.55.133'
+    Url            = 'https://download.ccleaner.com/rcsetup155.exe'
+    Checksum       = '6440C5E69E01DA6EC4345A7264145D65221A139A46C13E26A21AD18B04663244'
     ChecksumType   = "sha256"
     SilentArgs     = "/S $locale"
     ValidExitCodes = @(0, "-1073741819") # Odd return code from Recuva, but it does install successfully
