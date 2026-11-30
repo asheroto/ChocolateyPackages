@@ -1,12 +1,12 @@
 $ErrorActionPreference = "Stop"
 
-$version = "27.3.0"
+$version = "27.4.0"
 
 $packageArgs = @{
     packageName    = "TablePlus"
     fileType       = "exe"
     url            = "https://files.tableplus.com/windows/${version}/TablePlusSetup.exe"
-    checksum       = "4CFA924B3331CF6AC1140F8859A1162ADC8DA7907B24DCB6D4DB33B2420F9384"
+    checksum       = "F347A38D1089B117513813B5F07959D19756FC5231450EF89AE0B9EC134AE3C0"
     checksumType   = "sha256"
     silentArgs     = "/VERYSILENT"
     validExitCodes = @(0)
