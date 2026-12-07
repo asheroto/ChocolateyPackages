@@ -113,7 +113,7 @@ choco push $packagePath
 
 # Define alert details
 $alertSubject = "Ventoy Updated"
-$alertMessage = "Ventoy has been updated to version ${version}. Auto push enabled."
+$alertMessage = "Ventoy has been updated to version $latestVersion. Auto push enabled."
 
 # Send alert
 SendAlert -Subject $alertSubject -Message $alertMessage

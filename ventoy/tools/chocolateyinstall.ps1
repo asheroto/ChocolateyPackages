@@ -14,9 +14,9 @@ $ErrorActionPreference = "Stop";
 
 # Release URL: https://github.com/ventoy/Ventoy/releases
 $packageName = "ventoy"
-$version = "1.1.18" # Chocolatey package version may differ from the filename version
+$version = "1.1.19" # Chocolatey package version may differ from the filename version
 $url = "https://github.com/ventoy/Ventoy/releases/download/v${version}/${packageName}-${version}-windows.zip"
-$checksum = "082C478E8C432E1AC653899FCF50E3A4077A2851BC6112B5DDD30545962164A9"
+$checksum = "08C5B2FFABCB81DA89EB24FC3607842CB58ADA3EE67579F16682208AEF685B00"
 
 # Remove Ventoy directory in old location if it exists (local app data) - implemented April 2024
 $oldUnzipLocation = Join-Path ([Environment]::GetFolderPath("LocalApplicationData")) $packageName

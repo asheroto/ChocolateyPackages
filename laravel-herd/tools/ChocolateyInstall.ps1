@@ -2,14 +2,14 @@ $ErrorActionPreference = "Stop"
 
 # https://herd.laravel.com/windows
 
-$Version = "2.2.0"
+$Version = "2.4.0"
 
 # Package args
 $packageArgs = @{
     PackageName    = "Laravel Herd"
     SoftwareName   = "Laravel Herd"
     Url            = "https://download.herdphp.com/app_versions/Herd-${Version}-setup.exe"
-    Checksum       = "42C4844C29420C85E335FB581A78C14EB2ACCCF4F9109262BA196B8F02D84255"
+    Checksum       = "8EA19FEC609810CDB1C24782D56CF0431066A5760DB8C5B7132B4006E5B626D9"
     ChecksumType   = "sha256"
     SilentArgs     = "/S"
     ValidExitCodes = @(0)

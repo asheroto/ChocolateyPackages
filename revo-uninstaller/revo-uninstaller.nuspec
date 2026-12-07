@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
     <metadata>
         <id>revo-uninstaller</id>
-        <version>2.7.2</version>
+        <version>2.7.5</version>
         <title>Revo Uninstaller Free (Install)</title>
         <authors>VS Revo Group Ltd.</authors>
         <owners>asheroto</owners>
