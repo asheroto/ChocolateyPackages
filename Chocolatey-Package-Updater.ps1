@@ -1,6 +1,6 @@
 <#PSScriptInfo
 
-.VERSION 0.2.1
+.VERSION 0.3.0
 
 .GUID 9b612c16-25c0-4a40-afc7-f876274e7e8c
 
@@ -28,6 +28,7 @@
 [Version 0.1.0] - Added Mailjet support for alerting.
 [Version 0.1.1] - Fix bug with FileDestinationPath occurring after choco pack.
 [Version 0.2.0] - Alert only sent when AutoPush is false. Exit code checked after choco pack/push. Removed redundant Test-Path check. ScrapeUrl fetched once and reused. Get-LatestGitHubReleaseVersion consolidated with Get-GitHubRelease. Removed unused AlertEmailAddress parameter. Sleep replaced with Start-Sleep. Fixed GitHub tag v-prefix being included in version comparisons. Updated version regex to handle 2- to 4-part version numbers. Added GitHub API rate limit detection with clear error message and optional GITHUB_TOKEN support. Added validation that $ScriptPath is defined and that FileUrl or DownloadUrlScrapePattern is provided. Made FileUrl optional when DownloadUrlScrapePattern is used. Fixed Remove-LeadingZeroesFromVersion to safely skip non-numeric version segments. Renamed Load-DotEnv to Import-DotEnv and Try-DeleteFile to Remove-FileIfPossible to use approved PowerShell verbs.
+[Version 0.3.0] - When AutoPush gets a 409 because the version already exists on Chocolatey, the package is repacked and pushed again with a date suffix (for example 26.12.0.20261217). A date suffix in the nuspec version no longer triggers an update on the next run.
 
 #>
 
@@ -84,7 +85,7 @@ To update a Chocolatey package with additional parameters, run the following com
 UpdateChocolateyPackage -PackageName "fxsound" -FileUrl "https://download.fxsound.com/fxsoundlatest" -FileDownloadTempPath ".\fxsound_setup_temp.exe" -FileDestinationPath ".\tools\fxsound_setup.exe" -NuspecPath ".\fxsound.nuspec" -InstallScriptPath ".\tools\ChocolateyInstall.ps1" -VerificationPath ".\tools\VERIFICATION.txt" -Alert $true -EnvFilePath "..\.env"
 
 .NOTES
-- Version: 0.2.0
+- Version: 0.3.0
 - Created by: asheroto
 - See project site for instructions on how to use including full parameter list and examples.
 
@@ -103,7 +104,7 @@ param (
 # Initial vars
 # ============================================================================ #
 
-$CurrentVersion = '0.2.0'
+$CurrentVersion = '0.3.0'
 $RepoOwner = 'asheroto'
 $RepoName = 'Chocolatey-Package-Updater'
 $SoftwareName = 'Chocolatey Package Updater'
@@ -749,7 +750,8 @@ function UpdateChocolateyPackage {
         )
 
         $result = @{}
-        $result["ProductVersion"] = $ProductVersion -eq $NuspecVersion
+        # Ignore a date suffix added after a 409 (e.g. 26.12.0.20261217 matches 26.12.0)
+        $result["ProductVersion"] = $ProductVersion -eq ($NuspecVersion -replace '\.\d{8}$', '')
         $result["ChocolateyInstallChecksum"] = $ChocolateyInstallChecksum -eq $NewChecksum
 
         if ($FileUrl64) {
@@ -1082,7 +1084,22 @@ function UpdateChocolateyPackage {
                 if ($AutoPush) {
                     $filename = "$PackageName.$ProductVersion.nupkg"
                     Write-Output "Pushing $filename to Chocolatey..."
-                    choco push $filename
+                    choco push $filename | Tee-Object -Variable pushOutput
+
+                    # 409 = version already published (upstream re-released the same version with a new binary).
+                    # Retry once with a date suffix. Skipped for 4-part versions, which have no room for one.
+                    if ($LASTEXITCODE -ne 0 -and ($pushOutput -match '409') -and $ProductVersion -notmatch '^\d+(\.\d+){3}$') {
+                        $ProductVersion = "$ProductVersion.$(Get-Date -Format yyyyMMdd)"
+                        Write-Output "Version already exists on Chocolatey. Retrying as $ProductVersion..."
+                        $nuspecVersionResult = UpdateFileContent -FilePath $NuspecPath -Pattern '(?<=<version>).*?(?=<\/version>)' -Replacement $ProductVersion
+                        HandleUpdateResult -Result $nuspecVersionResult -SuccessMessage "Updated version in nuspec file" -FailureMessage "Failed to update version in nuspec file`n$nuspecVersionResult"
+                        Remove-Item -Path $filename -Force
+                        choco pack
+                        if ($LASTEXITCODE -ne 0) { throw "choco pack failed with exit code $LASTEXITCODE" }
+                        $filename = "$PackageName.$ProductVersion.nupkg"
+                        Write-Output "Pushing $filename to Chocolatey..."
+                        choco push $filename
+                    }
                     if ($LASTEXITCODE -ne 0) { throw "choco push failed with exit code $LASTEXITCODE" }
                 }
 

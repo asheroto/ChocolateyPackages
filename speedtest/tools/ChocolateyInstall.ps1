@@ -9,9 +9,9 @@ $installDir = if ($PackageParameters.InstallDir) { $PackageParameters.InstallDir
 $packageArgs = @{
     packageName   = $env:ChocolateyPackageName
     unzipLocation = $installDir
-    version       = "1.2.0"
+    version       = "1.3.0"
     url           = "https://install.speedtest.net/app/cli/ookla-speedtest-${VERSION}-win64.zip"
-    checksum      = "13E3D888B845D301A556419E31F14AB9BFF57E3F06089EF2FD3BDC9BA6841EFA"
+    checksum      = "6607AF8F02D293E735B96D0EB25275F990BD28E8A847A3719D72DECC9BF8F10F"
     checksumType  = "sha256"
 }
 Install-ChocolateyZipPackage @packageArgs
