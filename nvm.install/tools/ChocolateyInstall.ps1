@@ -5,7 +5,7 @@ $ErrorActionPreference = 'Stop'
 # For prerelease tags the package (nuspec) version drops the dot (-hotfix.N -> -hotfix000N), because
 # the Chocolatey community feed handles SemVer 1.0 prerelease tags (no dot) reliably but chokes on
 # SemVer 2.0 dotted ones.
-$Version = "2.0.1"
+$Version = "2.1.0"
 
 # Package args
 # v2 is an Inno Setup installer that installs per-user (PrivilegesRequired=lowest) into
@@ -16,7 +16,7 @@ $packageArgs = @{
     FileType       = 'exe'
     SoftwareName   = 'NVM for Windows'
     Url            = "https://github.com/nvm-windows/nvm/releases/download/v${Version}/nvm-${Version}-x64-setup.exe"
-    Checksum       = '2BA6AB6290FDC7D1E608E76C97577CA6E1DF772B2D59AB8EBC01E10788DE8E57'
+    Checksum       = '0C6A7508260606EFE70CD4AB67BAC75982F77BC520562728731F88A4BE7CC473'
     ChecksumType   = 'sha256'
     SilentArgs     = '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART'
     ValidExitCodes = @(0)

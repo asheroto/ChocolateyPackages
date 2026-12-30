@@ -1,9 +1,9 @@
 $ErrorActionPreference = 'Stop'
 
 $packageName = 'MessagesForWeb'
-$version = '1.0.5'
+$version = '1.0.6'
 $url = "https://github.com/asheroto/MessagesForWeb/releases/download/$version/MessagesForWeb.exe"
-$checksum = '8724D32B8B1B949F1BACE1E7BBE0FEE55A0DED2C46FAAC317FB17C98EEB79BEC'
+$checksum = '2F2CF866E61194C345674723ECDE8A5A1CB9EC39A5557E6C3EC61343CB70B0B5'
 $silentArgs = '/quiet'
 $validExitCodes = @(0)
 
